@@ -6,7 +6,6 @@ const LanguageTo = "ru";
 
 async function translateEnToRu(text) {
     const response = await fetch(`https://translate.googleapis.com/translate_a/single?client=gtx&sl=auto&tl=${LanguageTo}&dt=t&q=${text}`);
-    console.log(response);
     if (!response.ok) {
       throw new Error(`Request failed, status code: ${response.status}`);
     }
@@ -22,13 +21,18 @@ async function translateEnToRu(text) {
     }
 }
 
-async function trans(text) {
-  const result = await fetch(`https://duckduckgo.com/translation.js?vqd=4-216018031417291374384266240303774919029&query=google%20translator&to=${LanguageTo}&jsa=eyJ2IjoxLCJoIjozNDYyOH0%3D&jsa_hash=eyJoIjoiOGY3NTQ1ZGU3MTM2YmNkYWUzM2ZiOWFiNzJlM2E2OTEiLCJ2IjoxfQ%3D%3D&dp=34mNbpUabRFTRh6-ruFajDm5PulbsjnDDUcSEi2DAEzYUswK1Dqp8UFZ2Sfsb0lK62Vm46iW17FQi6R1TMZuN0MPQvBWuX0nLgzDjxSKB-NOPJA8zEDC4hYfrgeBeukUoUK3jqYUqZOnN8yhPb_BbCqqoSIMUSwnYDEXUsvzJipQ2K60uqdJ8WLuSpX-zzQu_JQdYh7sD5rIbb2yZmcJXA.Ri_OIV8_Ep2xNMYakDZ7OA`, {
+
+async function translateDuckDuck(text) {
+  const result = await fetch(`https://duckduckgo.com/translation.js?vqd=4-68098537175555316835682755978645551079&query=translate&to=${LanguageTo}&jsa=eyJ2IjoxLCJoIjo1NDAxOH0%3D&jsa_hash=eyJoIjoiYTM3ODk1NGM2ZDZmNzAxY2VjNjdlZDNiYWI3MDRlMGMiLCJ2IjoxfQ%3D%3D&dp=tYsiwlIdRHKFp58lye94aJHxM8Q-Z9A7VVm-Mysn5zhpPjE6PKXY8njnbW7Bi2D4vNNDc_XmFquD4RA9vCV2lC98kRDorNMxTPv5zghcutNehhcLhzro4ToXtBD6ISzA4ieWrxm8jrCkivA4T4PS-ibBSTExnPTpyWT76_DlemNo5v_B3590uTlse6qqdoZ4vDS0AenpXmvgwGuplsWaCg.-GLGgl2cdE8eKAXwBxT1Bg`, {
       "body": text,
       "method": "POST"
   });
 
   return (await result.json())["translated"];
+}
+
+async function trans(text) {
+  return await translateDuckDuck(text);
 }
 
 const caching = new Map();
